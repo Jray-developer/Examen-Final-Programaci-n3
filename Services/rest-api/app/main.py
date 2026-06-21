@@ -1,27 +1,14 @@
 from fastapi import FastAPI
-from routers import producto_router
-from fastapi.middleware.cors import CORSMiddleware
+from app.database.connection import engine, Base
+from app.routers.libro_router import router as libro_router
+
+Base.metadata.create_all(bind=engine)
 
 app = FastAPI(
-    title="API REST de Productos",
-    root_path="/rest",             # <-- Cambiado a la ruta corta
-    docs_url="/docs",              # <-- Esto hace que se abra en /rest/docs
-    openapi_url="/openapi.json"
-)
-app.include_router(producto_router.router)
-
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=["*"],  # Permite que cualquier frontend (incluyendo archivos locales) se conecte
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    title="Microservicio de Catálogo de Libros",
+    description="API REST integrada con MySQL usando SQLAlchemy",
+    version="1.0.0",
+    root_path="/rest" 
 )
 
-@app.get("/", tags=["Raíz"])
-def leer_raiz():
-    return {
-        "status": "Online",
-        "proyecto": "Cerería La Terminal - Programación 3",
-        "mensaje": "Microservicio REST conectado exitosamente a XAMPP"
-    }
+app.include_router(libro_router)

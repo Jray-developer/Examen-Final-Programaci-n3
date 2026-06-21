@@ -4,10 +4,9 @@ from sqlalchemy.ext.declarative import declarative_base
 from sqlalchemy.orm import sessionmaker
 
 DATABASE_URL = os.getenv(
-    "DATABASE_URL", 
-    "mysql+pymysql://root:123456@db:3306/cereria_db"
+    "DATABASE_URL",
+    "mysql+pymysql://root:123456@db:3306/libros_db"
 )
-
 
 engine = create_engine(DATABASE_URL)
 

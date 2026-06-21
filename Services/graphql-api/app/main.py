@@ -1,28 +1,13 @@
 from fastapi import FastAPI
-from app.routers import graphql_router
-from fastapi.middleware.cors import CORSMiddleware
+from strawberry.fastapi import GraphQLRouter
+from app.routers.libro_schema import schema
 
 app = FastAPI(
-    title="API de GraphQL",
-    root_path="graphql",  
-    docs_url="/docs",          
-    openapi_url="/openapi.json"
+    title="Microservicio de Catálogo de Libros (GraphQL)",
+    description="API GraphQL usando Strawberry para consultas personalizadas",
+    version="1.0.0"
 )
 
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=["*"], 
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
+graphql_router = GraphQLRouter(schema)
 
-app.include_router(graphql_router.router, prefix="/graphql")
-
-@app.get("/", tags=["Raíz"])
-def leer_raiz():
-    return {
-        "status": "Online",
-        "servicio": "GraphQL (graphql-api)",
-        "mensaje": "Servidor listo. Navega a /graphql para abrir el entorno de pruebas interactivo"
-    }
+app.include_router(graphql_router, prefix="/graphql")
